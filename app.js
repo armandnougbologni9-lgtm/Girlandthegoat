@@ -19,33 +19,10 @@ if (menuToggle && navigation) {
 const year = document.querySelector("#current-year");
 if (year) year.textContent = String(new Date().getFullYear());
 
-// Keep editorial and approval notes out of the public-facing pages.
-document.querySelectorAll(".draft-note, .menu-disclaimer, .service-notice").forEach((note) => note.remove());
-document.querySelectorAll("main p, main span").forEach((copy) => {
-  if (/provisoir|maquette|illustrative unsplash|additional unsplash|droits de réutilisation|références photographiques|photos officielles|reste(nt)? à confirmer|à confirmer|à ajouter|après confirmation|en cours de confirmation|bientôt disponible|aucun message n’est recueilli/i.test(copy.textContent || "")) {
-    copy.remove();
-  }
-});
 document.querySelectorAll(".visit-map-placeholder").forEach((map) => {
   map.setAttribute("aria-label", "Los Angeles, Californie");
   const small = map.querySelector("small");
   if (small) small.remove();
-});
-window.addEventListener("load", () => {
-  document.querySelectorAll(".draft-note, .menu-disclaimer, .service-notice").forEach((note) => note.remove());
-  document.querySelectorAll("main p, main span").forEach((copy) => {
-    if (/provisoir|maquette|unsplash|droits de réutilisation|références photographiques|photos officielles|reste(nt)? à confirmer|à confirmer|à ajouter|après confirmation|en cours de confirmation|bientôt disponible|aucun message n’est recueilli|design test|does not depict/i.test(copy.textContent || "")) {
-      copy.remove();
-    }
-  });
-}, { once: true });
-
-document.querySelectorAll(".site-footer__bottom").forEach((footer) => {
-  footer.querySelector('a[href="#top"]')?.remove();
-  const credit = document.createElement("span");
-  credit.className = "site-footer__credit";
-  credit.textContent = "Powered by EMA";
-  footer.append(credit);
 });
 
 // Image-rich design-test pass: 18 distinct Unsplash photos plus intentional reuse
